@@ -1,4 +1,17 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S&P500 투자 타임머신</title><style>*{box-sizing:border-box}body{margin:0;background:#f8f8f8;color:#171717;font:16px system-ui,'Malgun Gothic',sans-serif}main{max-width:1100px;margin:auto;padding:24px}header,section{background:white;border-radius:18px;padding:24px;margin-bottom:18px}header{background:white;color:#171717}h1{margin:0;font-size:32px}h2{margin-top:0}small,p{line-height:1.6}label{display:block;font-weight:700;margin-bottom:6px}input,select,button{font:inherit;padding:10px;border:1px solid #c5d2de;border-radius:8px;width:100%}button{background:#176d80;color:white;cursor:pointer}button:disabled{opacity:.4} .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.metric{background:#f0f5fa;padding:16px;border-radius:12px}.metric strong{display:block;font-size:24px;margin-top:8px}svg{width:100%;height:auto;overflow:visible}table{border-collapse:collapse;width:100%;text-align:right}th,td{padding:12px 8px;border-bottom:1px solid #dce5ed}th{background:#e9f0f6}th:first-child,td:first-child{text-align:left}.note{color:#526478;font-size:13px}.scroll{overflow-x:auto}.wide{min-width:780px}.pos{color:#087c67}.neg{color:#b82d45}@media(max-width:650px){main{padding:10px}section,header{padding:15px}.grid,.metrics{grid-template-columns:repeat(2,1fr)}.metric strong{font-size:19px}}</style><main><header><h1>S&P500 투자 타임머신</h1><p>2016–2025 · 10년의 시장을 직접 경험하다</p></header><section><h2>1. 2016~2025년 S&P500 흐름</h2><div class="scroll"><svg id="market" class="wide" viewBox="0 0 1000 340"></svg></div><p class="note" id="dataNote"></p></section><section><h2>2. 나의 투자 전략</h2><div class="grid"><div><label for="amount">월 투자액 (만원)</label><input id="amount" type="number" min="0" max="100000" value="100"></div><div><label for="period">투자기간</label><select id="period"><option value="12">1년</option><option value="36" selected>3년</option><option value="60">5년</option><option value="120">10년</option></select></div><div><label for="start">투자 시작</label><select id="start"></select></div></div><p id="dates"></p><label for="step" id="stepLabel"></label><input id="step" type="range" min="1"><div class="grid"><button id="reset">첫 달로</button><button id="next">한 달 더 투자</button><button id="finish">최종 결과</button></div></section><section><h2>3. 나의 투자 결과</h2><div class="metrics" id="metrics"></div><p><span style="color:#477ab2">━ 납입 원금</span>　<span style="color:#138878">━ 평가금액</span></p><svg id="asset" viewBox="0 0 1000 340"></svg><p id="loss"></p></section><section><h2>4. 같은 시작 시점, 다른 투자기간</h2><div class="scroll"><table id="compare"></table></div></section><section><h2>5. 모든 시작 시점의 결과 비교</h2><div class="scroll"><table id="rolling"></table></div><p class="note">기간을 모두 채울 수 있는 월별 시작점만 집계. 서로 겹치는 기간이 포함되며 미래의 수익 확률을 의미하지 않음.</p></section><section><h2>투자 미션</h2><p>2018년 1월 조정 전 / 2019년 1월 조정 후 / 2020년 1월 코로나 직전 / 2022년 1월 금리 인상기. 같은 월 투자액으로 3년과 5년의 결과를 비교해 보자.</p><small>배당·환율·세금·수수료 제외. 매월 해당 지수 가격에 소수점 단위 매수 및 당월 평가를 가정. 실제 ETF 수익과 다르며 과거 성과는 미래를 보장하지 않음. 월중 급락은 월별 지수에 반영되지 않을 수 있음.</small></section></main><script>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S&P500 투자 타임머신</title><style>*{box-sizing:border-box}body{margin:0;background:#f8f8f8;color:#171717;font:16px system-ui,'Malgun Gothic',sans-serif}main{max-width:1100px;margin:auto;padding:24px}header,section{background:white;border-radius:18px;padding:24px;margin-bottom:18px}header{background:white;color:#171717}h1{margin:0;font-size:32px}h2{margin-top:0}small,p{line-height:1.6}label{display:block;font-weight:700;margin-bottom:6px}input,select,button{font:inherit;padding:10px;border:1px solid #c5d2de;border-radius:8px;width:100%}button{background:#176d80;color:white;cursor:pointer}button:disabled{opacity:.4} .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.metric{background:#f0f5fa;padding:16px;border-radius:12px}.metric strong{display:block;font-size:24px;margin-top:8px}svg{width:100%;height:auto;overflow:visible}table{border-collapse:collapse;width:100%;text-align:right}th,td{padding:12px 8px;border-bottom:1px solid #dce5ed}th{background:#e9f0f6}th:first-child,td:first-child{text-align:left}.note{color:#526478;font-size:13px}.scroll{overflow-x:auto}.wide{min-width:780px}.pos{color:#087c67}.neg{color:#b82d45}@media(max-width:650px){main{padding:10px}section,header{padding:15px}.grid,.metrics{grid-template-columns:repeat(2,1fr)}.metric strong{font-size:19px}}</style><main><header><h1>S&P500 투자 타임머신</h1><p>2016–2025 · 10년의 시장을 직접 경험하다</p></header><section><h2>1. 2016~2025년 S&P500 흐름</h2><div class="scroll"><svg id="market" class="wide" viewBox="0 0 1000 340"></svg></div><p class="note" id="dataNote"></p></section><section><h2>2. 나의 투자 전략</h2><div class="grid"><div><label for="amount">월 투자액 (만원)</label><input id="amount" type="number" min="0" max="100000" value="100"></div><div><label for="period">투자기간</label><select id="period"><option value="12">1년</option><option value="36" selected>3년</option><option value="60">5년</option><option value="120">10년</option></select></div><div><label for="start">투자 시작</label><select id="start"></select></div></div><p id="dates"></p><label for="step" id="stepLabel"></label><input id="step" type="range" min="1"><div class="grid"><button id="reset">첫 달로</button><button id="next">한 달 더 투자</button><button id="finish">최종 결과</button></div></section><section><h2>3. 나의 투자 결과</h2><div class="metrics" id="metrics"></div><p><span style="color:#477ab2">━ 납입 원금</span>　<span style="color:#138878">━ 평가금액</span></p><svg id="asset" viewBox="0 0 1000 340"></svg><p id="loss"></p></section><section id="historyBox">
+<h2>내 투자 기록</h2>
+<p>현재 보고 있는 달까지의 투자 조건을 저장합니다. 같은 조건은 한 번만 저장됩니다. (최대 50개)</p>
+<button id="saveRun">투자 결과 저장</button>
+<p role="status" id="notice"></p>
+<div class="scroll"><table id="runs" style="white-space:nowrap"></table></div>
+<div id="plot"></div>
+<p class="note">수익률은 현재 사이트의 지수 자료로 다시 계산합니다. 기간이 다른 누적 수익률은 연환산 수익률과 다릅니다.</p>
+<details id="vault"><summary style="cursor:pointer">복구 코드 확인 · 다른 기기에서 불러오기</summary>
+<p>코드를 가진 사람은 기록을 보고 삭제할 수 있습니다. 비밀번호 관리자에 보관하세요. 이 브라우저의 데이터와 코드를 모두 잃으면 복구할 수 없습니다.</p>
+<div id="mine" hidden><label for="secret">내 복구 코드</label><input readonly type="password" id="secret" autocomplete="off">
+<div class="grid"><button id="showKey">코드 보기</button><button id="copyKey">복사</button><button id="forget">이 기기 연결 해제</button></div></div>
+<p><label for="restoreKey">다른 기기에서 받은 코드</label><input type="password" id="restoreKey" autocomplete="off" placeholder="복구 코드 붙여넣기"></p>
+<button id="restore">기록 불러오기</button><p role="status" id="feedback"></p></details></section><section><h2>4. 같은 시작 시점, 다른 투자기간</h2><div class="scroll"><table id="compare"></table></div></section><section><h2>5. 모든 시작 시점의 결과 비교</h2><div class="scroll"><table id="rolling"></table></div><p class="note">기간을 모두 채울 수 있는 월별 시작점만 집계. 서로 겹치는 기간이 포함되며 미래의 수익 확률을 의미하지 않음.</p></section><section><h2>투자 미션</h2><p>2018년 1월 조정 전 / 2019년 1월 조정 후 / 2020년 1월 코로나 직전 / 2022년 1월 금리 인상기. 같은 월 투자액으로 3년과 5년의 결과를 비교해 보자.</p><small>배당·환율·세금·수수료 제외. 매월 해당 지수 가격에 소수점 단위 매수 및 당월 평가를 가정. 실제 ETF 수익과 다르며 과거 성과는 미래를 보장하지 않음. 월중 급락은 월별 지수에 반영되지 않을 수 있음.</small></section></main><script>
 const $=id=>document.getElementById(id), N=120, date=i=>`${2016+Math.floor(i/12)}.${String(i%12+1).padStart(2,'0')}`;
 const prices=[1918.60,1904.42,2021.95,2075.54,2065.55,2083.89,2148.90,2177.48,2157.69,2143.02,2164.99,2246.63,2275.12,2329.91,2366.82,2359.31,2395.35,2433.99,2454.10,2456.22,2492.84,2557,2593.61,2664.34,2789.80,2705.16,2702.77,2653.63,2701.49,2754.35,2793.64,2857.82,2901.50,2785.46,2723.23,2567.31,2607.39,2754.86,2803.98,2903.80,2854.71,2890.17,2996.11,2897.50,2982.16,2977.68,3104.90,3176.75,3278.20,3277.31,2652.39,2761.98,2919.61,3104.66,3207.62,3391.71,3365.52,3418.70,3548.99,3695.31,3793.75,3883.43,3910.51,4141.18,4167.85,4238.49,4363.71,4454.21,4445.54,4460.71,4667.39,4674.77,4573.82,4435.98,4391.27,4391.30,4040.36,3898.95,3911.73,4158.56,3850.52,3726.05,3917.49,3912.38,3960.66,4079.68,3968.56,4121.47,4146.17,4345.37,4508.08,4426.24,4409.10,4258.98,4460.06,4685.05,4804.49,5011.96,5170.57,5095.46,5235.23,5415.14,5542.89,5502.17,5626.12,5792.32,5929.92,6010.91,5979.52,6038.69,5683.98,5369.50,5810.92,6029.95,6296.50,6408.95,6584.02,6735.69,6740.89,6853.03];
 const source='월평균 지수 참고값 (기존 게임 자료 및 2016년 추가, 원자료 재검증 미완료). 녹색 영역은 투자기간.';
@@ -8,5 +21,70 @@ function opts(){let old=+$('start').value||0,n=+$('period').value;$('start').inn
 function chart(el,series,n,offset,cap,shade){let L=72,R=950,T=70,B=290,x=i=>L+i*(R-L)/Math.max(1,n-1),base=shade?1000:0,y=v=>B-(v-base)/(cap-base)*(B-T),out='';if(shade)out+=`<rect x="${x(shade[0])}" y="${T}" width="${x(shade[1])-x(shade[0])}" height="${B-T}" fill="#dcefeb"/>`;let ticks=shade?[1000,2000,3000,4000,5000,6000,7000]:Array.from({length:5},(_,i)=>cap*i/4);for(let v of ticks){out+=`<line x1="${L}" x2="${R}" y1="${y(v)}" y2="${y(v)}" stroke="#d5d5d5"/><text x="62" y="${y(v)+5}" text-anchor="end" font-size="15">${Math.round(v).toLocaleString()}</text>`}for(let i=0;i<n;i++){if(i===0||(offset+i)%12===0){let mid=Math.min(n-1,i+(shade?5.5:0));out+=`<line x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${B}" stroke="#aaa" stroke-dasharray="6 6"/><text x="${x(mid)}" y="318" font-size="17" font-weight="bold" text-anchor="middle">${2016+Math.floor((offset+i)/12)}</text>`}}for(let [arr,color] of series)out+=`<path d="${arr.map((v,i)=>`${i?'L':'M'}${x(i)} ${y(v)}`).join(' ')}" stroke="${color}" stroke-width="4" fill="none" stroke-linejoin="round"/>`;if(shade){for(let [i,t] of [[35,'2018년 조정'],[50,'코로나19'],[81,'금리 인상'],[111,'관세 충격']])out+=`<circle cx="${x(i)}" cy="${y(prices[i])}" r="6" fill="#df4141"/><text x="${x(i)}" y="${y(prices[i])+24}" font-size="15" text-anchor="middle" fill="#df4141">${t}</text>`;for(let [i,t] of [[shade[0],'매수 시작'],[shade[1],'투자 종료']])out+=`<line x1="${x(i)}" x2="${x(i)}" y1="55" y2="${B}" stroke="#159b82" stroke-width="3"/><text x="${x(i)}" y="40" font-size="17" text-anchor="middle" fill="#159b82">${t}</text>`}el.innerHTML=out}
 function draw(){let s=+$('start').value,n=+$('period').value,k=+$('step').value,m=Math.max(0,+$('amount').value||0),h=sim(s,n,m),d=h[k-1],r=d.c?100*(d.v/d.c-1):0;$('dataNote').textContent=source;$('dates').textContent=`${date(s)} ~ ${date(s+n-1)}`;$('stepLabel').textContent=`${date(s+k-1)} · ${k}/${n}개월`;$('next').disabled=k===n;chart($('market'),[[prices,'#315f91']],N,0,7500,[s,s+n-1]);chart($('asset'),[[h.slice(0,k).map(d=>d.c),'#477ab2'],[h.slice(0,k).map(d=>d.v),'#138878']],n,s,Math.max(1,...h.map(d=>Math.max(d.c,d.v))));$('metrics').innerHTML=[['납입 원금',fmt(d.c)],['평가금액',fmt(d.v)],['투자 손익',fmt(d.v-d.c)],['수익률',pct(r)]].map(([a,b],i)=>`<div class="metric">${a}<strong class="${i>1?(r>=0?'pos':'neg'):''}">${b}</strong></div>`).join('');$('loss').textContent='투자 중 원금 대비 최대 손실률: '+pct(Math.min(0,...h.slice(0,k).map(d=>d.c?100*(d.v/d.c-1):0)));$('compare').innerHTML='<tr><th>기간</th><th>원금</th><th>평가금액</th><th>수익률</th></tr>'+durations.map(c=>{let a=s+c<=N?sim(s,c,m).at(-1):null;return `<tr><td>${c/12}년</td><td>${fmt(c*m)}</td><td>${a?fmt(a.v):'자료 부족'}</td><td>${a&&a.c?pct(100*(a.v/a.c-1)):'—'}</td></tr>`}).join('');$('rolling').innerHTML='<tr><th>기간</th><th>시작점 수</th><th>수익 구간</th><th>손실 구간</th><th>최저 수익률</th></tr>'+durations.map(c=>{let a=Array.from({length:N-c+1},(_,i)=>sim(i,c,1).at(-1).v/c-1);return `<tr><td>${c/12}년</td><td>${a.length}</td><td>${pct(100*a.filter(v=>v>1e-9).length/a.length)}</td><td>${pct(100*a.filter(v=>v< -1e-9).length/a.length)}</td><td>${pct(100*Math.min(...a))}</td></tr>`}).join('')}
 $('period').onchange=opts;$('start').onchange=()=>{$('step').value=$('period').value;draw()};$('amount').oninput=draw;$('step').oninput=draw;$('reset').onclick=()=>{$('step').value=1;draw()};$('next').onclick=()=>{$('step').value=+$('step').value+1;draw()};$('finish').onclick=()=>{$('step').value=$('period').value;draw()};opts();
+(()=>{
+const slot='snp_inv.v1', colors=['#176d80','#c05222','#7545b4','#478126'];
+let code='', rows=[], selected=[], busy=false;
+const pretty=t=>t.match(/.{5}/g)?.join('-')||'';
+function message(t){$('notice').textContent=t;$('feedback').textContent=t}
+function display(data){
+ rows=data.map(r=>({...r,values:sim(r.s,r.k,r.m).map(d=>100*(d.v/d.c-1))}));
+ selected=rows.slice(0,2).map(r=>r.id);
+ $('mine').hidden=!code;$('secret').value=pretty(code);hide();
+ render()
+}
+function hide(){$('secret').type='password';$('showKey').textContent='코드 보기'}
+function render(){
+ const list=rows.filter(r=>selected.includes(r.id)),best=Math.max(...list.map(r=>r.values.at(-1)));
+ $('runs').innerHTML=rows.length?'<tr><th>비교</th><th>시작</th><th>경과 / 계획</th><th>월 투자액</th><th>원금</th><th>평가금액</th><th>수익률</th><th>관리</th></tr>'+rows.map((r,i)=>{
+ const j=list.indexOf(r),v=r.values.at(-1);
+ return `<tr><td><label style="color:${colors[j]||'#555'}"><input type="checkbox" style="width:auto" data-pick="${i}" ${j>=0?'checked':''}> #${i+1}</label></td><td>${date(r.s)}</td><td>${r.k} / ${r.n}개월</td><td>${fmt(r.m)}</td><td>${fmt(r.m*r.k)}</td><td>${fmt(r.m*r.k*(1+v/100))}</td><td>${j>=0&&list.length>1&&v===best?'<strong class="pos">최고 </strong>':''}${pct(v)}</td><td><button style="width:auto" data-load="${i}">적용</button> <button style="width:auto;background:#656565" data-del="${i}">삭제</button></td></tr>`
+ }).join(''):'';
+ const a=list.flatMap(r=>r.values),lo=Math.floor(Math.min(-1,...a)),hi=Math.ceil(Math.max(1,...a)),end=Math.max(2,...list.map(r=>r.k)),x=i=>75+660*i/(end-1),y=v=>20+190*(hi-v)/(hi-lo);
+ $('plot').innerHTML=!list.length?'':`<p>경과 월별 누적 수익률 · 최대 4개 선택</p>`+list.map((r,j)=>`<b style="color:${colors[j]}">━ #${rows.indexOf(r)+1} ${date(r.s)} · ${r.k}개월　</b>`).join('')+`<svg viewBox="0 0 760 255" aria-label="누적 수익률 비교">${[hi,0,lo].filter(v=>!v||Math.abs(y(v)-y(0))>18).map(v=>`<text x="65" text-anchor="end" y="${y(v)+5}">${v}%</text><path d="M75 ${y(v)}H735" stroke="#ccd6df"/>`).join('')}${list.map((r,j)=>`<polyline fill="none" stroke="${colors[j]}" stroke-width="3" points="${r.values.map((v,i)=>x(i)+','+y(v)).join(' ')}"/><circle cx="${x(r.k-1)}" cy="${y(r.values.at(-1))}" r="5" fill="${colors[j]}"/>`).join('')}<text x="75" y="240">1개월</text><text x="735" text-anchor="end" y="240">${end}개월</text></svg>`
+}
+async function sync(token,payload={},restore=false){
+ if(busy)return;
+ busy=true;message('기록을 확인하고 있습니다…');
+ try{
+ const res=await fetch('https://airgnbqopfwtnviygvfu.supabase.co/rest/v1/rpc/invest_records',{method:'POST',headers:{apikey:'sb_publishable_JV1DsRNHZXkiKOq3G2C98Q_RtAz4Svj','Content-Type':'application/json'},body:JSON.stringify({token,payload})});
+ const data=await res.json();
+ if(!res.ok||!Array.isArray(data))return message(data.message==='limit50'?'50개까지 저장할 수 있습니다. 기존 기록을 삭제해 주세요.':'처리하지 못했습니다. 다시 시도해 주세요.');
+ if(restore&&!data.length)return message('해당 코드에 저장된 기록이 없습니다.');
+ if(restore){localStorage.setItem(slot,token);$('restoreKey').value=''}
+ code=token;display(data);
+ message(payload.action==='save'?'저장 완료 · 복구 코드를 따로 보관하세요.':payload.action==='delete'?'삭제했습니다.':data.length+'개 기록을 불러왔습니다.')
+ }catch{message('연결 또는 브라우저 저장소를 확인하고 다시 시도해 주세요.')}
+ finally{busy=false}
+}
+$('saveRun').onclick=()=>{
+ if(busy)return;
+ const m=+$('amount').value;
+ if(!Number.isInteger(m)||m<1||m>100000)return message('월 투자액을 1~100000만 원 사이의 정수로 입력하세요.');
+ try{
+ if(!code){
+ const t=Array.from(crypto.getRandomValues(new Uint8Array(20)),b=>b.toString(16).padStart(2,'0')).join('');
+ localStorage.setItem(slot,t);code=t;display([]);$('vault').open=true
+ }
+ sync(code,{action:'save',s:+$('start').value,n:+$('period').value,k:+$('step').value,m})
+ }catch{message('브라우저 저장소를 허용해 주세요.')}
+};
+$('restore').onclick=()=>{
+ const t=$('restoreKey').value.toLowerCase().replace(/[-\s]/g,'');
+ if(!/^[a-f0-9]{40}$/.test(t))return message('복구 코드 40자리를 확인하세요.');
+ if(!code||code===t||confirm('기존 코드도 따로 보관하셨나요? 이 기기에 연결된 코드가 바뀝니다.'))sync(t,{},true)
+};
+$('showKey').onclick=()=>{if($('secret').type==='text')hide();else{$('secret').type='text';$('showKey').textContent='숨기기'}};
+$('vault').ontoggle=hide;
+$('copyKey').onclick=async()=>{try{await navigator.clipboard.writeText(pretty(code));message('코드를 복사했습니다.')}catch{message('코드 보기를 눌러 직접 복사하세요.')}};
+$('forget').onclick=()=>{if(!busy&&confirm('코드를 보관하셨나요? 다시 연결하려면 코드가 필요합니다.')){localStorage.removeItem(slot);location.reload()}};
+$('runs').onclick=e=>{
+ const {pick,load,del}=e.target.dataset;
+ if(pick!==undefined){const id=rows[pick].id;if(selected.includes(id))selected=selected.filter(v=>v!==id);else if(selected.length<4)selected.push(id);else message('최대 4개까지 선택하세요.');render()}
+ if(load!==undefined){const r=rows[load];$('amount').value=r.m;$('period').value=r.n;opts();$('start').value=r.s;$('step').value=r.k;draw();$('amount').scrollIntoView({block:'center'})}
+ if(del!==undefined&&!busy&&confirm('모든 기기에서 이 기록을 삭제할까요?'))sync(code,{action:'delete',id:rows[del].id})
+};
+window.addEventListener('storage',e=>{if(e.key===slot||!e.key)location.reload()});
+try{code=localStorage.getItem(slot)||'';if(code){display([]);sync(code)}}catch{message('브라우저 저장소를 허용해 주세요.')}
+})();
 </script></html>
 
